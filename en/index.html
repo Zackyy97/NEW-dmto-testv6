@@ -51,7 +51,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script>document.documentElement.classList.add('js');</script>
-  <!-- Intro : une fois par session, jamais si l'utilisateur réduit les animations (retrait forcé après 12 s) -->
+  <!-- Intro : une fois par session, jamais si l'utilisateur réduit les animations (retrait forcé après 7 s) -->
   <script>
     (function () {
       var d = document.documentElement, seen = false;
@@ -59,7 +59,7 @@
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!seen && !reduce) {
         d.classList.add('has-loader', 'is-loading');
-        setTimeout(function () { d.classList.remove('has-loader', 'is-loading'); }, 12000);
+        setTimeout(function () { d.classList.remove('has-loader', 'is-loading'); }, 7000);
       }
     })();
   </script>

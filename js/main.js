@@ -1159,6 +1159,7 @@
         spin = gsap.to(state, { a: Math.PI * 2, duration: 1.6, ease: 'none', repeat: -1, onUpdate: place });
 
         tl = gsap.timeline({ delay: 0.15, onComplete: finish });
+        tl.timeScale(1.8); // intro ≈ 4 s au lieu de ≈ 8 s : le site apparaît plus vite
         tl.to({}, { duration: 0.9 }).add(() => spin.kill()).addLabel('scatter');
         dots.forEach((d, i) => {
             tl.to(d, { attr: { cx: C.x + gsap.utils.random(-80, 80), cy: C.y + gsap.utils.random(-90, 90) }, opacity: 1, duration: 0.45, ease: 'power2.out' }, 'scatter');

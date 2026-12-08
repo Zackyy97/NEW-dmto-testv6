@@ -110,7 +110,7 @@
     <script>
         document.documentElement.classList.add('js');
     </script>
-    <!-- Intro : une fois par session, jamais si l'utilisateur réduit les animations (retrait forcé après 12 s) -->
+    <!-- Intro : une fois par session, jamais si l'utilisateur réduit les animations (retrait forcé après 7 s) -->
     <script>
         (function() {
             var d = document.documentElement,
@@ -123,7 +123,7 @@
                 d.classList.add('has-loader', 'is-loading');
                 setTimeout(function() {
                     d.classList.remove('has-loader', 'is-loading');
-                }, 12000);
+                }, 7000);
             }
         })();
     </script>
