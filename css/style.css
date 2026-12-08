@@ -539,6 +539,27 @@ a {
     opacity: 0;
 }
 
+/* Intro courte : logo à sa taille finale, sans points ni stylet, sans bouton « passer » */
+[data-intro="quick"] .loader__logo {
+    width: clamp(14rem, 56vw, 26rem);
+    transform: none;
+}
+
+[data-intro="quick"] .ld-dots,
+[data-intro="quick"] .ld-pen,
+[data-intro="quick"] .loader__skip {
+    display: none;
+}
+
+[data-intro="quick"] .loader {
+    cursor: pointer;
+}
+
+/* le rideau remonte : le haut de la page apparaît déjà dessous */
+[data-intro="quick"] .loader__bg {
+    will-change: transform;
+}
+
 
 /* ---------- 5. HEADER + NAVIGATION ---------- */
 

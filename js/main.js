@@ -1090,6 +1090,52 @@
        INTRO (accueil) : bulles → éclair → le point bleu dessine les bandes,
        écrit « DMTO », entoure l'emblème → le logo rejoint le header
        ============================================================= */
+    /* Intro courte (~1 s) : le logo se dessine, puis le rideau bleu nuit remonte */
+    function runQuickLoader(onReveal) {
+        const loader = $('#loader');
+        const logo = $('.loader__logo', loader),
+            bg = $('.loader__bg', loader);
+        const outline = $('.ld-outline', loader),
+            stripes = $$('.ld-stripe', loader),
+            bolt = $('.ld-bolt', loader),
+            word = $('.ld-word', loader);
+        let finished = false,
+            revealed = false,
+            tl = null;
+        const reveal = () => { if (!revealed) { revealed = true; onReveal(); } };
+        const finish = () => {
+            if (finished) return;
+            finished = true;
+            if (tl) tl.kill();
+            try { sessionStorage.setItem(CONFIG.introKey, '1'); } catch (e) { /* navigation privée */ }
+            removeLoader();
+            if (lenis) lenis.start();
+            reveal();
+            ScrollTrigger.refresh();
+        };
+        if (lenis) lenis.stop();
+        window.scrollTo(0, 0);
+        $('.loader__skip', loader).addEventListener('click', finish);
+        loader.addEventListener('click', finish); // un clic n'importe où passe l'intro
+
+        const oLen = outline.getTotalLength();
+        gsap.set(outline, { opacity: 1, strokeDasharray: oLen, strokeDashoffset: oLen });
+        gsap.set(stripes, { opacity: 1, scaleX: 0, transformOrigin: '0% 50%' });
+        gsap.set(word, { opacity: 0, x: -24 });
+
+        tl = gsap.timeline({ delay: 0.05, onComplete: finish, defaults: { ease: 'power3.out' } })
+            .from(logo, { scale: 0.92, opacity: 0, duration: 0.35 }, 0)
+            .to(outline, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut' }, 0)
+            .to(stripes, { scaleX: 1, duration: 0.28, stagger: 0.025, ease: 'power2.out' }, 0.08)
+            .to(bolt, { strokeDashoffset: 0, duration: 0.25, ease: 'power2.in' }, 0.3)
+            .to(bolt, { stroke: '#ffffff', duration: 0.2 }, 0.55)
+            .to(word, { opacity: 1, x: 0, duration: 0.4 }, 0.2)
+            .addLabel('out', 0.65)
+            .to(logo, { y: -30, opacity: 0, duration: 0.3, ease: 'power2.in' }, 'out')
+            .to(bg, { yPercent: -100, duration: 0.5, ease: 'power3.inOut' }, 'out')
+            .add(reveal, 'out+=0.1');
+    }
+
     function runLoader(onReveal) {
         const loader = $('#loader');
         if (!root.classList.contains('has-loader')) {
@@ -1097,6 +1143,7 @@
             onReveal();
             return;
         }
+        if (root.dataset.intro !== 'full') return runQuickLoader(onReveal);
         const logo = $('.loader__logo', loader),
             bg = $('.loader__bg', loader),
             skip = $('.loader__skip', loader);
