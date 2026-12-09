@@ -51,17 +51,17 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <script>document.documentElement.classList.add('js');</script>
-  <!-- Intro : une fois par session, jamais si l'utilisateur réduit les animations (retrait forcé après 3 s, ou 7 s pour la version longue) -->
+  <!-- Intro : une fois par session, jamais si l'utilisateur réduit les animations (retrait forcé après 4 s, ou 7 s pour la version longue) -->
   <script>
     (function () {
       var d = document.documentElement, seen = false,
-        INTRO = 'quick'; // 'quick' = logo ~1 s · 'full' = long animation · 'none' = no intro
+        INTRO = 'quick'; // 'quick' = logo ~2 s · 'full' = long animation · 'none' = no intro
       d.setAttribute('data-intro', INTRO);
       try { seen = sessionStorage.getItem('dmto-intro') === '1'; } catch (e) {}
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!seen && !reduce && INTRO !== 'none') {
         d.classList.add('has-loader', 'is-loading');
-        setTimeout(function () { d.classList.remove('has-loader', 'is-loading'); }, INTRO === 'full' ? 7000 : 3000);
+        setTimeout(function () { d.classList.remove('has-loader', 'is-loading'); }, INTRO === 'full' ? 7000 : 4000);
       }
     })();
   </script>

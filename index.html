@@ -110,12 +110,12 @@
     <script>
         document.documentElement.classList.add('js');
     </script>
-    <!-- Intro : une fois par session, jamais si l'utilisateur réduit les animations (retrait forcé après 3 s, ou 7 s pour la version longue) -->
+    <!-- Intro : une fois par session, jamais si l'utilisateur réduit les animations (retrait forcé après 4 s, ou 7 s pour la version longue) -->
     <script>
         (function() {
             var d = document.documentElement,
                 seen = false,
-                INTRO = 'quick'; // 'quick' = logo ~1 s · 'full' = longue animation · 'none' = pas d'intro
+                INTRO = 'quick'; // 'quick' = logo ~2 s · 'full' = longue animation · 'none' = pas d'intro
             d.setAttribute('data-intro', INTRO);
             try {
                 seen = sessionStorage.getItem('dmto-intro') === '1';
@@ -125,7 +125,7 @@
                 d.classList.add('has-loader', 'is-loading');
                 setTimeout(function() {
                     d.classList.remove('has-loader', 'is-loading');
-                }, INTRO === 'full' ? 7000 : 3000);
+                }, INTRO === 'full' ? 7000 : 4000);
             }
         })();
     </script>

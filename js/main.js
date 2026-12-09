@@ -1090,7 +1090,7 @@
        INTRO (accueil) : bulles → éclair → le point bleu dessine les bandes,
        écrit « DMTO », entoure l'emblème → le logo rejoint le header
        ============================================================= */
-    /* Intro courte (~1 s) : le logo se dessine, puis le rideau bleu nuit remonte */
+    /* Intro courte (~2 s) : le logo se dessine, puis le rideau bleu nuit remonte */
     function runQuickLoader(onReveal) {
         const loader = $('#loader');
         const logo = $('.loader__logo', loader),
@@ -1130,10 +1130,11 @@
             .to(bolt, { strokeDashoffset: 0, duration: 0.25, ease: 'power2.in' }, 0.3)
             .to(bolt, { stroke: '#ffffff', duration: 0.2 }, 0.55)
             .to(word, { opacity: 1, x: 0, duration: 0.4 }, 0.2)
-            .addLabel('out', 0.65)
+            .addLabel('out', 1.0) // le logo reste affiché un court instant avant le rideau
             .to(logo, { y: -30, opacity: 0, duration: 0.3, ease: 'power2.in' }, 'out')
             .to(bg, { yPercent: -100, duration: 0.5, ease: 'power3.inOut' }, 'out')
             .add(reveal, 'out+=0.1');
+        tl.timeScale(0.8); // intro ≈ 2 s (dessin un peu plus posé)
     }
 
     function runLoader(onReveal) {
