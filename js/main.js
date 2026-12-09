@@ -15,8 +15,8 @@
         // Mode test : ajoutez ?test à l'adresse (ex. /contact.html?test) → objet de l'e-mail en [TEST]
         driveUploadUrl: 'https://script.google.com/macros/s/AKfycbzq2Qwjaqr76S82Z87bl91oZmkCvsJeuVmBxG1KMo-ZyeXrLZTxMlF9_zBtYi2JdRFJ/exec',
         web3forms: {
-            'contact-form': { key: '94c84d71-b2a6-4c03-b7b5-c9b1c070e9c3', form: 'contact', subject: '[Site DMTO] Nouvelle demande de contact' },
-            'career-form': { key: 'ed8953ef-d8d0-4be5-8dd0-328e4f8ff2f8', form: 'candidature', subject: '[Site DMTO] Nouvelle candidature' }
+            'contact-form': { key: '8b762afa-5e8f-4f3e-84ff-778907733b36', form: 'contact', subject: '[Site DMTO] Nouvelle demande de contact' },
+            'career-form': { key: '8b762afa-5e8f-4f3e-84ff-778907733b36', form: 'candidature', subject: '[Site DMTO] Nouvelle candidature' }
         },
         maxFileKB: 28 * 1024, // limite des pièces jointes : 28 Mo
         acceptedExt: ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'doc', 'docx'],
