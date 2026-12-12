@@ -767,7 +767,12 @@
         async function sendMail(driveFiles, folder) {
             const data = new FormData();
             data.append('access_key', cfg.key);
-            data.append('subject', (TEST_MODE ? '[TEST] ' : '') + cfg.subject);
+            // Objet de l’e-mail reçu : on ajoute le nom et le service (ex. « … – Marie Dupont · Raccordement FTTH »)
+            const pick = (sel) => { const el = $(sel, form); if (!el) return ''; return (el.tagName === 'SELECT' ? (el.selectedOptions[0] || {}).textContent || '' : el.value || '').trim(); };
+            const fullName = [pick('[name="prenom"]'), pick('[name="nom"]')].filter(Boolean).join(' ');
+            const what = $('select', form) && $('select', form).value ? pick('select') : '';
+            const who = [fullName, what].filter(Boolean).join(' · ');
+            data.append('subject', (TEST_MODE ? '[TEST] ' : '') + cfg.subject + (who ? ` – ${who}` : ''));
             data.append('from_name', 'Site DMTO');
             data.append('botcheck', hp.checked ? 'on' : '');
             const email = $('input[type="email"]', form);
@@ -1281,4 +1286,107 @@
             .to(skip, { autoAlpha: 0, duration: 0.3 }, 'fly')
             .add(onReveal, 'fly+=0.4');
     }
+})();
+/* =====================================================================
+   RÉALISATIONS : diaporama qui défile seul (3 s par photo) + compteurs
+   - défile seulement quand il est visible à l'écran et que l'onglet est actif
+   - bouton pause, flèches, miniatures, flèches du clavier, glisser du doigt
+   ===================================================================== */
+(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('[data-slideshow]').forEach((show) => {
+        const slides = [...show.querySelectorAll('.rz-slide')];
+        const texts = [...show.querySelectorAll('.rz-txt')];
+        const thumbs = [...show.querySelectorAll('.rz-thumb')];
+        const fills = [...show.querySelectorAll('.rz-bars i')];
+        const count = show.querySelector('.rz-count');
+        const pauseBtn = show.querySelector('.rz-pause');
+        const stage = show.querySelector('.rz-stage');
+        const n = slides.length;
+        const MS = parseInt(show.dataset.interval, 10) || 3000;
+        let cur = 0, elapsed = 0, last = 0, userPaused = false, inView = false;
+
+        const go = (i) => {
+            cur = (i + n) % n;
+            slides.forEach((s, k) => s.classList.toggle('is-on', k === cur));
+            texts.forEach((t, k) => {
+                t.classList.toggle('is-on', k === cur);
+                t.setAttribute('aria-hidden', String(k !== cur));
+            });
+            thumbs.forEach((t, k) => t.classList.toggle('is-on', k === cur));
+            fills.forEach((f, k) => (f.style.transform = `scaleX(${k < cur ? 1 : 0})`));
+            if (count) count.textContent = `${cur + 1} / ${n}`;
+            // la miniature active reste visible dans la bande (téléphone)
+            const th = thumbs[cur];
+            if (th && th.parentElement.scrollWidth > th.parentElement.clientWidth) {
+                th.parentElement.scrollTo({ left: th.offsetLeft - 8, behavior: reduce ? 'auto' : 'smooth' });
+            }
+            elapsed = 0;
+        };
+
+        const tick = (t) => {
+            const dt = last ? t - last : 0;
+            last = t;
+            if (!userPaused && inView && !document.hidden) {
+                elapsed += dt;
+                if (fills[cur]) fills[cur].style.transform = `scaleX(${Math.min(elapsed / MS, 1)})`;
+                if (elapsed >= MS) go(cur + 1);
+            }
+            requestAnimationFrame(tick);
+        };
+
+        show.querySelector('.rz-nav--prev').addEventListener('click', () => go(cur - 1));
+        show.querySelector('.rz-nav--next').addEventListener('click', () => go(cur + 1));
+        thumbs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+        pauseBtn.addEventListener('click', () => {
+            userPaused = !userPaused;
+            show.classList.toggle('is-paused', userPaused);
+            pauseBtn.setAttribute('aria-label', userPaused ? pauseBtn.dataset.labelPlay : pauseBtn.dataset.labelPause);
+        });
+        show.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+        });
+
+        let x0 = null;
+        stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+        stage.addEventListener('pointerup', (e) => {
+            if (x0 === null) return;
+            const dx = e.clientX - x0;
+            x0 = null;
+            if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+        });
+        stage.addEventListener('pointercancel', () => { x0 = null; });
+
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver((entries) => entries.forEach((en) => { inView = en.isIntersecting; }), { threshold: 0.35 }).observe(show);
+        } else inView = true;
+
+        go(0);
+        requestAnimationFrame(tick);
+    });
+
+    // Chiffres clés : comptent de 0 à leur valeur quand ils apparaissent (« 4 000 » en français)
+    const nums = [...document.querySelectorAll('[data-rz-count]')];
+    if (!nums.length) return;
+    const lang = (document.documentElement.lang || 'fr').slice(0, 2);
+    const fmt = (v) => Math.round(v).toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB');
+    const run = (el) => {
+        const end = parseFloat(el.dataset.rzCount);
+        if (reduce) { el.textContent = fmt(end); return; }
+        const t0 = performance.now(), D = 1400;
+        const step = (t) => {
+            const p = Math.min((t - t0) / D, 1);
+            el.textContent = fmt(end * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    };
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+            if (en.isIntersecting) { run(en.target); io.unobserve(en.target); }
+        }), { threshold: 0.6 });
+        nums.forEach((el) => io.observe(el));
+    } else nums.forEach(run);
 })();

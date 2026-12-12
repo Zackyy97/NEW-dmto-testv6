@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page introuvable · DMTO</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Cette page n’existe plus, mais DMTO est toujours là : retrouvez nos solutions fibre, bornes et vidéosurveillance, ou demandez votre devis.">
+  <!-- GitHub Pages sert cette page à n’importe quelle adresse inconnue, même dans un sous-dossier :
+       on calcule l’adresse du site pour que les liens et la feuille de style marchent partout. -->
+  <script>
+    (function () {
+      var h = location.hostname, seg = location.pathname.split('/')[1];
+      var base = /github\.io$/.test(h) && seg ? '/' + seg + '/' : '/';
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy-950:#0B1529; --navy:#1B2D4F; --green:#7AB82A; --green-300:#A6D65E; --green-700:#456E12; --muted:#C9D7EA; --ease:cubic-bezier(.2,.7,.2,1); }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid; place-items: center; padding: 2rem 1.25rem;
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; text-align: center;
+      background: radial-gradient(60rem 40rem at 80% -10%, rgba(58,159,219,.25), transparent 60%),
+                  radial-gradient(40rem 30rem at -10% 110%, rgba(122,184,42,.22), transparent 60%), var(--navy-950);
+    }
+    main { max-width: 36rem; }
+    .logo { display: inline-flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-family: "Lexend", sans-serif; font-weight: 700; font-size: 1.4rem; letter-spacing: .02em; }
+    .logo img { width: 2.4rem; height: 2.4rem; }
+    .code { margin: 2rem 0 .25rem; font-family: "Lexend", sans-serif; font-weight: 700; font-size: clamp(5rem, 3rem + 12vw, 9rem); line-height: 1; color: transparent; -webkit-text-stroke: 2px var(--green-300); }
+    h1 { margin: 0 0 .75rem; font-family: "Lexend", sans-serif; font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.1rem); line-height: 1.25; }
+    p { margin: 0 auto 1.75rem; color: var(--muted); line-height: 1.6; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .8rem 1.3rem; border-radius: .375rem; font-weight: 700; text-decoration: none; transition: transform .25s var(--ease), background .25s, border-color .25s; }
+    .btn--primary { background: var(--green); color: var(--navy-950); }
+    .btn--ghost { border: 1px solid rgba(255,255,255,.35); color: #fff; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--ghost:hover { border-color: #fff; }
+    .btn:focus-visible, .call a:focus-visible, .logo:focus-visible { outline: 3px solid var(--green-300); outline-offset: 3px; }
+    .call { margin: 1.75rem 0 0; font-size: .95rem; }
+    .call a { color: var(--green-300); font-weight: 700; white-space: nowrap; }
+    .en { margin-top: 2.5rem; font-size: .85rem; opacity: .75; }
+    .en a { color: #fff; }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="logo" href="index.html" aria-label="DMTO, retour à l’accueil"><img src="favicon.svg" alt="">DMTO</a>
+    <div class="code" aria-hidden="true">404</div>
+    <h1>Cette page s’est perdue en chemin</h1>
+    <p>Le lien est peut-être ancien ou mal recopié. Pas d’inquiétude : ce que vous cherchez est à un clic.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="contact.html#formulaire">Demander un devis</a>
+      <a class="btn btn--ghost" href="index.html">Retour à l’accueil</a>
+      <a class="btn btn--ghost" href="solutions.html">Voir nos solutions</a>
+    </div>
+    <p class="call">Une urgence ? Appelez-nous au <a href="tel:+33674772487">06 74 77 24 87</a>.</p>
+    <p class="en" lang="en">Page not found. <a href="en/index.html">Go to the English homepage</a>.</p>
+  </main>
+</body>
+</html>
