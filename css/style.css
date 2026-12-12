@@ -5420,3 +5420,14 @@ body.is-leaving {
         animation-duration: 2s;
     }
 }
+
+/* Icônes rondes : la règle « .feature span / .hero__badge span { display:block } » visait le texte
+   mais s’appliquait aussi au rond de l’icône, ce qui collait la coche en haut. On rétablit le centrage. */
+.feature .feature__ico,
+.sol__features .feature__ico,
+.hero__badge .badge-ico {
+    display: grid;
+    place-items: center;
+    line-height: 1;
+    color: var(--green-700);
+}
